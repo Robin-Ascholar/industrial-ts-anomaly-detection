@@ -1,0 +1,9 @@
+{
+  "inherits": "configs/temporal_v1.json",
+  "date": "2026-12-10",
+  "residual_prediction": true,
+  "window": 60,
+  "jobs": [["mlp", 24], ["transformer", 24], ["transformer", 23]],
+  "hypothesis": "Copy x[t-1] and learn its next-step correction. This may extrapolate a normal sensor offset that a bounded absolute Transformer head cannot represent. Better forecast MSE need not improve persistent-fault detection.",
+  "controlled_comparison": "Same data, seed, backbone, optimizer, budget and threshold recipe as absolute L60 models; only additive last-value residual connection changes. No final test access."
+}

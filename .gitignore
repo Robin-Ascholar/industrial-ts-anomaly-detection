@@ -1,0 +1,34 @@
+# Local Python environments and caches
+.venv*/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Generated data, fitted models, scores and figures stay local
+artifacts/
+runs/
+data/raw/
+data/processed/
+*.pt
+*.pth
+*.joblib
+*.npz
+*.mat
+*.gguf
+*.xlsx
+*.log
+
+# Original dataset archives and local course material (root only)
+/*.zip
+/*.pdf
+/*.pptx
+/*.docx
+/4060_Laptop工业时间序列异常检测项目方案.md
+
+# Credentials and machine-specific clutter
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store

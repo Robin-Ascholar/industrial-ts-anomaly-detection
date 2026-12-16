@@ -1,0 +1,42 @@
+{
+  "version": "cmff-v1-2026-12-10",
+  "dataset": "MultiphaseFlowFacilitydataset.zip",
+  "primary_labels": "paper_tables_4_to_9_inclusive_1_based_seconds",
+  "secondary_labels": "EvoFault_nominal_departure_sensitivity_only",
+  "input_columns": 24,
+  "unavailable_inputs": ["air_flow_setpoint", "water_flow_setpoint"],
+  "normal_run_roles": {"T1": "train", "T2": "validation", "T3": "test"},
+  "fault_first_run": {
+    "validation_start_fraction": 0.5,
+    "validation_end_fraction": 0.7,
+    "train_validation_purge_seconds": 120
+  },
+  "fault_validation_fraction_overrides": {"Set5_1": [0.55, 1.0]},
+  "fault5_override_reason": "Two intermittent episodes: train contains the first; validation contains the second. A uniform middle-20-percent block contains almost no fault5 points. This rule is based on supplied fault timestamps, before any model fitting.",
+  "fault_remaining_runs": "test_only",
+  "common_segment_warmup_seconds": 120,
+  "unsupervised_fit": "T1_only",
+  "unsupervised_scaler_fit": "T1_only",
+  "unsupervised_threshold_calibration": "T2_only_normal_validation",
+  "normal_quantile": 0.99,
+  "threshold_comparison": "strictly_greater",
+  "supervised_threshold": 0.5,
+  "supervised_selection": "mean_validation_F1_over_3_seeds_then_lower_FPR_then_name",
+  "unsupervised_selection": "PCA_95_fixed_and_LOF_lowest_T2_FPR_tie_closest_to_20_then_k",
+  "seeds": [42, 43, 44],
+  "cpu_threads": 4,
+  "xgboost": {"n_estimators": 300, "max_depth": 4, "learning_rate": 0.05, "subsample": 0.8, "colsample_bytree": 0.8, "tree_method": "hist", "objective": "binary:logistic", "eval_metric": "logloss"},
+  "supervised_candidates": ["raw_unweighted", "raw_balanced", "causal_unweighted", "causal_balanced"],
+  "causal_features": ["current", "diff1", "past_including_current_mean10", "past_including_current_std10", "past_including_current_mean30", "past_including_current_std30"],
+  "lof_neighbors": [10, 20, 35],
+  "fault_intervals_1based_inclusive": {
+    "Set1_1": [[1566, 5181]], "Set1_2": [[657, 3777]], "Set1_3": [[691, 3691]],
+    "Set2_1": [[2244, 6616]], "Set2_2": [[476, 2656]], "Set2_3": [[331, 2467]],
+    "Set3_1": [[1136, 8352]], "Set3_2": [[333, 5871]], "Set3_3": [[596, 9566]],
+    "Set4_1": [[953, 6294]], "Set4_2": [[851, 3851]], "Set4_3": [[241, 3241]],
+    "Set5_1": [[686, 1172], [1772, 2253]], "Set5_2": [[1633, 2955], [7031, 7553], [8057, 10608]],
+    "Set6_1": [[1723, 2800]], "Set6_2": [[1037, 4830]]
+  },
+  "test_policy": "This phase must not fit, score, predict, plot model outputs on, or select models using the held-out test arrays. Data quality and label audits are allowed. Final test evaluation is deferred until the extension configurations and selection rules are frozen.",
+  "limitations": ["Internal validation fault blocks share acquisition runs with supervised training, despite purging; final test runs do not.", "Paper interval labels describe seeded fault periods, not an independently adjudicated physical recovery boundary.", "Six fault types and this split do not establish arbitrary industrial generalization.", "Primary versus EvoFault disagreement must remain visible; no label policy is chosen by test performance.", "Three training seeds are not three independent dataset splits."]
+}

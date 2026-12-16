@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-10",
+  "scope": "validation_only",
+  "process_branch": ["pca95_first23", "lof20_first23"],
+  "pressure_branch": "abs((PT417 - normal_T1_mean)/normal_T1_std)",
+  "fusion": "max(process_score / normal_T2_q99, pressure_score / normal_T2_q99)",
+  "final_threshold": "joint max-score normal_T2_q99; method=higher, score>threshold",
+  "why": "Normal T2 PT417 shifted 41-48 normal-T1 std; including this special-purpose sensor in a joint distance masks process anomalies. First23 alone loses Fault6 sensitivity. Separate monitoring is motivated by supplied paper sensor role and normal-data shift, not test performance.",
+  "selection": "No weight or threshold search, both predeclared static process methods retained",
+  "limitation": "Reusing T2 for calibration does not guarantee future FPR. Removing joint-distance masking does not establish a physical root cause."
+}

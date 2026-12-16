@@ -1,0 +1,5 @@
+# 本机 .venv-gpu 复用 rknn 的已安装包，不修改 rknn 环境。
+# 干净安装可先从 PyTorch cu121 wheel 源安装下列torch版本，再装其余包。
+torch==2.4.0
+numpy==1.26.4
+threadpoolctl==3.5.0

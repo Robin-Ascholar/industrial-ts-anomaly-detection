@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-10",
+  "held_out_fault": 6,
+  "scope": "development-held-out-class demonstration; final test untouched",
+  "training": "exclude all rows from Set6_1 including its nominal segments; fit only normal and Fault1-5 training data",
+  "inputs": "raw first24 process measurements; no filename/time/labels as input",
+  "normal_gate": "PCA95 trained on T1 only, threshold T2 normal q99, reused from baseline",
+  "known_classifier": "XGBoost5class, same tree hyperparameters as baseline",
+  "rejection_methods": ["1 - max softmax probability", "minimum shared-shrinkage Mahalanobis distance to known-fault centroids"],
+  "distance_fit": "standardized known-fault training anomalies only; pooled within-class residual LedoitWolf covariance",
+  "rejection_threshold": "95 percentile of each novelty score on known Fault1-5 validation anomalies only; greater means unknown",
+  "unknown_output_label": 99,
+  "comparison": "known-only supervised binary detector, PCA anomaly detection without rejection, and two explicit rejectors",
+  "caveat": "Held out from these model fits/calibration, not a claim that the entire research history is blind to Fault6. Only one predefined unknown fault; unknown detection is not unknown identification."
+}
